@@ -8,7 +8,7 @@
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.synth-management
     :as bardo.synth-management]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.synths.utils
-    :refer [map-outs outs]]
+    :refer [outs]]
    [tieminos.math.bezier :as bz]
    [tieminos.math.utils :refer [linlin linlin*]]
    [tieminos.overtone-extensions :as oe]
