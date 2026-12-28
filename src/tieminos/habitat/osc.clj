@@ -5,9 +5,8 @@
    [overtone.osc :as osc]
    [taoensso.timbre :as timbre]
    [tieminos.network-utils :refer [get-local-host]]
-   [tieminos.osc.core :refer [init-server]])
-  (:import
-   (java.net InetAddress)))
+   [tieminos.osc.core :refer [init-server]]
+   [tieminos.osc.health :refer [quiet-peer]]))
 
 (declare init responder)
 (comment
@@ -115,7 +114,7 @@
                  (= port (-> @osc-server :port deref)))
           (timbre/warn "Skipping: OSC receiver client cannot be the osc-server:"
                        (format "%s@%s" host port))
-          (swap! receiver-clients assoc client (osc/osc-client host port)))))))
+          (swap! receiver-clients assoc client (quiet-peer (osc/osc-client host port))))))))
 
 (comment
   (init)
