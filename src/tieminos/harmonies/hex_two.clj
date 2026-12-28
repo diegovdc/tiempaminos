@@ -97,9 +97,9 @@
      (map #(map conv/cps->name %)))
 
 #_(->> (cps/make 2 [1 3 5 7] :period 2) ;; 2 y 3 funcionan muy bien
-      :scale
-      (map :set)
-      cps/cps-intervals)
+       :scale
+       (map :set)
+       cps/cps-intervals)
 
 (comment
   (gp/stop)
