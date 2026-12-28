@@ -33,7 +33,8 @@
         ;; another interesting possibility, may offer other options
         ;; com.dean/interval-tree {:mvn/version  "0.1.2"}
         djblue/portal {:mvn/version "0.62.2"}}
- :aliases {:test {:extra-paths ["test"]
+ :aliases {:create {:jvm-opts ["-Djdk.attach.allowAttachSelf"]}
+           :test {:extra-paths ["test"]
                   :extra-deps {io.github.cognitect-labs/test-runner
                                {:git/tag "v0.5.1" :git/sha "dfb30dd"}}
                   :main-opts ["-m" "cognitect.test-runner"]

@@ -210,6 +210,14 @@
 (comment
   (init-bufs-watch!))
 
+(bardo.ræ/reg-event-fx ::add-playing-buf
+  (fn [{:keys [_db]} {:keys [_buf _synth] :as data}]
+    {:fx {::add-playing-buf data}}))
+
+(bardo.ræ/reg-fx ::add-playing-buf
+  (fn [{:keys [_db]} {:keys [buf synth]}]
+    (swap! currently-playing-bufs update buf conj synth)))
+
 ;;;;;;;;;;;;;;;;;;
 ;; * Save Samples
 ;;;;;;;;;;;;;;;;;;

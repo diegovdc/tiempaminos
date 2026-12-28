@@ -3,8 +3,9 @@
    [clojure.core.async :as a]
    [overtone.core :as o]
    [taoensso.timbre :as timbre]
+   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.re-affect :as bardo.ræ]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.rec
-    :as bardo.rec]
+    :as-alias bardo.rec]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.synth-management
     :as bardo.synth-management]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.synths.utils
@@ -435,7 +436,8 @@
         (timbre/debug "[play-synth] filter" filter)
 
         (when buf
-          (swap! bardo.rec/currently-playing-bufs update buf conj synth*)))
+          (bardo.ræ/dispatch ::bardo.rec/add-playing-buf
+                             {:buf buf :synth synth*})))
       (catch Exception e (timbre/error e)))))
 
 (comment

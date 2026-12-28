@@ -20,8 +20,8 @@
                   | D F# G B C - slendric pentatonic
                   | D Eb F# G Ab B C - Chromatic heptatonic
   "
-  (-> (scales/get :grady :centaur)
-      (rotate-scale 3)))
+  (->> (scales/get :grady :centaur)
+       (rotate-scale 3)))
 
 (comment
   (o/stop)

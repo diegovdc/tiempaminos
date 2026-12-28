@@ -7,8 +7,6 @@
 ;; * Free Rec
 ;;;;;;;;;;;;;;;;;;
 
-(def max-buf (o/buffer (* 44100 5)))
-
 (o/defsynth recorder [buf 0 gate 1]
   (let [stop  (o/trig1 (- 1 gate) 0.002)
         pos   (o/integrator (o/k2a gate) 1) ; <-- coef 1, not 0
@@ -22,6 +20,7 @@
 (comment
 
   ;; Start recording
+  (def max-buf (o/buffer (* 44100 5)))
   (def rec-synth (recorder :buf max-buf :rec-time 10))
   (o/ctl rec-synth :gate 0)
   (o/defsynth pb [buf 0] (o/out 0 (o/play-buf 1 buf :action o/FREE)))
