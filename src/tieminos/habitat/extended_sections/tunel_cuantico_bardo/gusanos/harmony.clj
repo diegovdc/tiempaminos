@@ -2,7 +2,8 @@
   (:require
    [tieminos.habitat.extended-sections.harmonies.chords :refer [get-harmony
                                                                 rate-chord-seq
-                                                                transpose-chord]]))
+                                                                transpose-chord]]
+   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.re-affect :as bardo.ræ]))
 
 (comment
   (count (get-harmony :meta-pelog-20))
@@ -55,11 +56,11 @@
        (with-meta chords
          {:name (str chord " steps: 0,0,1,1 ")}))]))
 
-(def gusano-harmonic-seqs
-  {:fib (make-rates :fib)
-   :meta-slendro-22 (make-rates :meta-slendro-22)
-   :meta-pelog-20 (make-rates :meta-pelog-20)})
+(def get-gusano-hamonic-seq
+  (memoize
+   (fn [gusano-harmony-k]
+     (make-rates gusano-harmony-k))))
 
-(def gusano-harmonies (keys gusano-harmonic-seqs))
-
+(bardo.ræ/reg-sub ::gusano-harmonies
+  (fn [db] (:gusano-harmonies db)))
 

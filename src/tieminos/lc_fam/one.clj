@@ -8,11 +8,7 @@
             [clojure.string :as str]))
 
 (def scale
-  (->> [1 3 5 7]
-       (cps/->cps 2)
-       cps/set->maps
-       (cps/bound-ratio 4)
-       (cps/maps->data :bounded-ratio)
+  (->> (cps/make 2 [1 3 5 7] :period 4)
        :scale
        #_(#(cps/filter-scale % #{7}))))
 
@@ -21,11 +17,7 @@
     ([gens sequence*] (hexarhythm gens sequence* 0 [1]))
     ([gens sequence* offset] (hexarhythm gens sequence* offset [1]))
     ([gens sequence* offset mults]
-     (->> [1 3 5 7]
-          (cps/->cps 2)
-          cps/set->maps
-          (cps/bound-ratio 4)
-          (cps/maps->data :bounded-ratio)
+     (->> (cps/make 2 [1 3 5 7] :period 4)
           :scale
           (#(cps/filter-scale % gens))
           (map :bounded-ratio)

@@ -3,12 +3,13 @@
    [clojure.core.async :as a]
    [overtone.core :as o]
    [taoensso.timbre :as timbre]
+   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.re-affect :as bardo.ræ]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.rec
-    :as bardo.rec]
+    :as-alias bardo.rec]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.synth-management
     :as bardo.synth-management]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.synths.utils
-    :refer [map-outs]]
+    :refer [outs]]
    [tieminos.math.bezier :as bz]
    [tieminos.math.utils :refer [linlin linlin*]]
    [tieminos.overtone-extensions :as oe]
@@ -195,21 +196,6 @@
    :q 0.5
    :ugen/filter (fn [sig] (o/b-moog sig (o/clip lpf 60 20000) q 2))})
 
-(comment map-outs)
-
-(defn +outs1
-  [params]
-  (assoc params
-         :out-offset 0
-         :ugen/outs (plug* [:out-offset :outs]
-                           '((fn [sig] (map-outs out-offset outs sig))))
-         :outs [0 1 2 3]))
-
-(defplug +outs1
-  {:out-offset 0
-   :outs [0 1 2 3]
-   :ugen/outs (fn [sig] (map-outs out-offset outs sig))})
-#_(+outs {})
 (do
   (ns-unmap *ns* 'cristal-liquidizado-2)
   (make-synth-fn
@@ -228,7 +214,7 @@
                                      :action o/FREE))
         :levels [0 1 1 0]
         :env-durs [0.1 0.6 0.4]}
-       +outs1
+       outs
        (random-panaz))
 
    '(-> (o/play-buf 1 buf rate :start-pos buf-pos)
@@ -270,7 +256,7 @@
       :interp 1
       :a-level 1
       :gate 1}
-     +outs1
+     outs
      (random-panaz))
  '(o/out out
          (-> (o/grain-buf
@@ -450,7 +436,8 @@
         (timbre/debug "[play-synth] filter" filter)
 
         (when buf
-          (swap! bardo.rec/currently-playing-bufs update buf conj synth*)))
+          (bardo.ræ/dispatch ::bardo.rec/add-playing-buf
+                             {:buf buf :synth synth*})))
       (catch Exception e (timbre/error e)))))
 
 (comment

@@ -14,11 +14,7 @@
     ([gens sequence*] (hexarhythm gens sequence* 0 [1]))
     ([gens sequence* offset] (hexarhythm gens sequence* offset [1]))
     ([gens sequence* offset mults]
-     (->> [1 3 5 7 11]
-          (cps/->cps 2)
-          cps/set->maps
-          (cps/bound-ratio 4)
-          (cps/maps->data :bounded-ratio)
+     (->> (cps/make 2 [1 3 5 7 11] :period 4)
           :scale
           (#(cps/filter-scale % gens))
           (map :bounded-ratio)
@@ -87,11 +83,7 @@
             :durs (period 3 (hexarhythm #{1 11 3} [0 2 5 0 2 5 0 1 7]))
             :on-event
             (on-event
-             (let [scale (->> [1 13 51 7 11 17 19]
-                              (cps/->cps 2)
-                              cps/set->maps
-                              (cps/bound-ratio 2)
-                              (cps/maps->data :bounded-ratio)
+             (let [scale (->> (cps/make 2 [1 13 51 7 11 17 19] :period 2)
                               :scale
                               (#(cps/filter-scale % (wrap-at index
                                                              [#{1 7}

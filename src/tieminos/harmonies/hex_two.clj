@@ -46,12 +46,7 @@
              (assoc data :set-vars (set (map (comp vars gen-indexes) (:set data)))))
            scale)))
   (+gen-vars
-   (->> [1 3 5 7]
-        (cps/->cps 3) ;; 2 y 3 funcionan muy bien
-        cps/set->maps
-        (cps/bound-ratio 2)
-        (cps/maps->data :bounded-ratio)
-        :scale)))
+   (:scale (cps/make 3 [1 3 5 7] :period 2)))) ;; 2 y 3 funcionan muy bien
 
 (defn filter-scale
   "Get a subscale that only has degrees related to the `generators`.
@@ -65,12 +60,7 @@
     (map (partial scale/deg->freq scale** 200) degs)))
 
 (let [notes (gen-chord
-             (->> [1 3 5 7]
-                  (cps/->cps 2) ;; 2 y 3 funcionan muy bien
-                  cps/set->maps
-                  (cps/bound-ratio 2)
-                  (cps/maps->data :bounded-ratio)
-                  :scale)
+             (:scale (cps/make 2 [1 3 5 7] :period 2)) ;; 2 y 3 funcionan muy bien
              [#{:a :b :c} [0 1 2]])]
   (doseq [n notes]
     #_(println (conv/cps->name* n))
@@ -83,11 +73,7 @@
 
 (comment
   (let [scale**
-        (->> [1 3 5 7]
-             (cps/->cps 2) ;; 2 y 3 funcionan muy bien
-             cps/set->maps
-             (cps/bound-ratio 2)
-             (cps/maps->data :bounded-ratio)
+        (->> (cps/make 2 [1 3 5 7] :period 2) ;; 2 y 3 funcionan muy bien
              :scale
              (chord #{3} 1))]
     #_(clojure.pprint/pprint scale**)
@@ -95,12 +81,7 @@
       #_(h1 (scale/deg->freq scale** 200 n)))))
 
 (->> (map (partial gen-chord
-                   (->> [1 3 5 7]
-                        (cps/->cps 3) ;; 2 y 3 funcionan muy bien
-                        cps/set->maps
-                        (cps/bound-ratio 2)
-                        (cps/maps->data :bounded-ratio)
-                        :scale))
+                   (:scale (cps/make 3 [1 3 5 7] :period 2))) ;; 2 y 3 funcionan muy bien
           [[#{:a :c} [0 1 2 10]]
            [#{:a :b} [0 1 2 4 -9]]
            [#{:b} [0 1 2 4 -7]]
@@ -115,28 +96,20 @@
      (map sort)
      (map #(map conv/cps->name %)))
 
-(->> [1 3 5 7]
-     (cps/->cps 2) ;; 2 y 3 funcionan muy bien
-     cps/set->maps
-     (cps/bound-ratio 2)
-     (cps/maps->data :bounded-ratio)
-     :scale
-     (map :set)
-     cps/cps-intervals)
+#_(->> (cps/make 2 [1 3 5 7] :period 2) ;; 2 y 3 funcionan muy bien
+       :scale
+       (map :set)
+       cps/cps-intervals)
 
 (comment
   (gp/stop)
 
-  (let [scale* (->> [23 19 51 17]
+  (let [scale* (->> (cps/make 2 [23 19 51 17] :period 2)
                     #_[1 19 51 17]
                     #_[1 19 51 9]
                     #_[1 19 3 9]
                     #_[1 3 7 9]
                     #_[1 3 23 9]
-                    (cps/->cps 2) ;; 2 y 3 funcionan muy bien
-                    cps/set->maps
-                    (cps/bound-ratio 2)
-                    (cps/maps->data :bounded-ratio)
                     :scale)
         harmonies (map (partial degs->freq scale*)
                        [[0 4 5 9 11]

@@ -9,11 +9,7 @@
 (def ps #_(o/load-samples "/home/diego/sc/taller-topologias-temporales-2019/Synths/drumKits/IAMM_Kits/**/*.wav"))
 
 (def scale
-  (->> [3 5 8 13 51 44 63]
-       (cps/->cps 3)
-       cps/set->maps
-       (cps/bound-ratio 4)
-       (cps/maps->data :bounded-ratio)
+  (->> (cps/make 3 [3 5 8 13 51 44 63] :period 4)
        :scale
        #_(#(cps/filter-scale % #{7}))))
 

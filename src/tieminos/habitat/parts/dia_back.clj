@@ -1,7 +1,8 @@
 (ns tieminos.habitat.parts.dia-back
+  {:clj-kondo/ignore true}
   (:require
    [clojure.core.async :as a]
-   [erv.mos.mos :as mos]
+   [erv.mos.core :as mos]
    [overtone.core :as o]
    [taoensso.timbre :as timbre]
    [tieminos.habitat.groups :as groups]

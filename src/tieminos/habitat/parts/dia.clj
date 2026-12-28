@@ -1,6 +1,6 @@
 (ns tieminos.habitat.parts.dia
   (:require
-   [erv.mos.mos :as mos]
+   [erv.mos.core :as mos]
    [overtone.core :as o]
    [taoensso.timbre :as timbre]
    [tieminos.habitat.groups :as groups]

@@ -19,12 +19,12 @@
        (into {})))
 
 (comment
-  (cps-utils/harmonic-triad-degrees
+  (cps-utils/harmonic-set-degrees
    (second (nth (->> hexanies
                      (into [])
                      (sort-by first))
                 @current-key-index))
-   0))
+   3 0))
 
 (comment
 

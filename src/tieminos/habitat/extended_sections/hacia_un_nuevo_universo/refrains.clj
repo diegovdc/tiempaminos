@@ -3,6 +3,7 @@
    [clojure.data.generators :refer [weighted]]
    [erv.cps.utils :as cps-utils]
    [erv.scale.core :as scale]
+   [erv.utils.scale :as scale-utils]
    [tieminos.habitat.extended-sections.hacia-un-nuevo-universo.synth-tunings.cps-19-31-43-55-79-91 :as cps-19-31-43-55-79-91]
    [tieminos.habitat.groups :as groups]
    [tieminos.habitat.recording :refer [norm-amp silence?]]
@@ -34,9 +35,9 @@
 (comment
   (gp/stop)
   (chords1
-   (let [cps (-> cps-19-31-43-55-79-91/hexanies first second cps-utils/+degrees)]
+   (let [cps (-> cps-19-31-43-55-79-91/hexanies first second scale-utils/+degrees)]
      {:cps cps
-      :chords [(first (cps-utils/harmonic-triad-degrees cps 0))]
+      :chords [(first (cps-utils/harmonic-set-degrees cps 3 0))]
       :note-octave-transpositions [0 1 2]})))
 
 (defn hacia-un-nuevo-universo-perc-refrain-v2p2

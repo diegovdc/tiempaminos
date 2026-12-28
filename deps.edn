@@ -1,22 +1,25 @@
 {:paths ["src" "dev" "test" "resources"]
  :deps {org.clojure/clojure {:mvn/version "1.12.0"}
         org.clojure/core.async {:mvn/version "1.3.618"}
-        org.clojure/tools.namespace {:mvn/version "1.2.0"}
+        org.clojure/tools.namespace {:mvn/version "1.5.1"}
         http-kit/http-kit {:mvn/version "2.7.0"}
         potemkin/potemkin {:mvn/version "0.4.5"}
         instaparse/instaparse {:mvn/version "1.5.0"}
         org.clojure/data.generators {:mvn/version "1.0.0"}
         metosin/reitit {:mvn/version "0.10.1"}
         io.github.diegovdc/overtone {:git/url "https://github.com/diegovdc/overtone.git"
-                                     :sha "a9395fdea0acf4574bb2a94ff39b59d4212117a3"} #_{:local/root "../overtone" :deps/manifest :deps}
+                                     :sha "2945bb9b669d097c2ff8358a5cabb2ca6109106a"} #_{:local/root "../overtone" :deps/manifest :deps}
         ;; videco/piratidal {:local/root "../../../code/piratidal" :deps/manifest :deps}
         io.github.diegovdc/time-time {:git/url "https://github.com/diegovdc/time-time.git"
                                       :sha "65115f7812605c4a655dd2961f8efe075b91dedd"}
         #_{:local/root "../time-tiem" :deps/manifest :deps}
         io.github.diegovdc/erv {:git/url "https://github.com/diegovdc/erv.git"
-                                :sha "f4a08e5ca0ed04752156a8e51d8c5e069f6821f5"
+                                :sha "d224004ea5744132f99a5f996999cce06e14b6f6"
                                 ;; :tag "0.0.7"
-                                }#_{:local/root "../erv" :deps/manifest :deps}
+                                } #_{:local/root "../erv" :deps/manifest :deps}
+        io.github.diegovdc/re-affect {:git/url "https://github.com/diegovdc/re-affect.git"
+                                      :sha "a8333e74291e3ccb26ee616287884b6759d47bc2"}
+        #_{:local/root "../../../code/re-affect" :deps/manifest :deps}
         com.taoensso/timbre {:mvn/version "4.10.0"}
         incanter/incanter {:mvn/version "1.9.3"}
         ;; The next two fix the erroneous call to a the bounccastle dep by incanter
@@ -25,12 +28,13 @@
         org.bouncycastle/bctsp-jdk14 {:mvn/version "1.38"}
         ;; working with intervals
         io.helins/interval {:mvn/version "1.0.0-beta0"}
-        clj-kondo/clj-kondo {:mvn/version "2026.05.25"}
+        clj-kondo/clj-kondo {:mvn/version  "LATEST"}
         thi.ng/color {:mvn/version "1.4.0"}
         ;; another interesting possibility, may offer other options
         ;; com.dean/interval-tree {:mvn/version  "0.1.2"}
         djblue/portal {:mvn/version "0.62.2"}}
- :aliases {:test {:extra-paths ["test"]
+ :aliases {:create {:jvm-opts ["-Djdk.attach.allowAttachSelf"]}
+           :test {:extra-paths ["test"]
                   :extra-deps {io.github.cognitect-labs/test-runner
                                {:git/tag "v0.5.1" :git/sha "dfb30dd"}}
                   :main-opts ["-m" "cognitect.test-runner"]
@@ -40,4 +44,5 @@
                    :exec-fn docs/run-codox-with-timeout
                    :exec-args {:timeout-ms 30000
                                :codox-args {:output-path "docs"
-                                            :source-paths ["src"]}}}}}
+                                            :source-paths ["src"]}}}
+           :kondo {:main-opts ["-m" "clj-kondo.main"]}}}
