@@ -13,17 +13,17 @@
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.config
     :as bardo.config]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.gusanos.harmony
-    :refer [gusano-harmonic-seqs gusano-harmonies]]
+    :refer [get-gusano-hamonic-seq] :as bardo.gh]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.osc-helpers
     :as bardo.osc-helpers :refer [osc-bool]]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.re-affect :as bardo.ræ]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.synths.processors-utils
     :refer [input->in&outs&group]]
+   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.touch-osc :as-alias bardo.tosc]
    [tieminos.habitat.osc :as habitat-osc]
    [tieminos.math.utils :refer [linexp* linlin]]
    [tieminos.osc.reaper :as reaper]
-   [tieminos.utils :refer [throttle wrap-at]]
-   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.touch-osc :as-alias bardo.tosc]))
+   [tieminos.utils :refer [throttle wrap-at]]))
 
 (defonce touch-osc-state (atom {}))
 
@@ -1026,7 +1026,7 @@
 (defn- get-gusano-harmonic-seq*
   [{:keys [harmony harmonic-seq-index]
     :as _gusano-data}]
-  (let [harmonic-seqs (get gusano-harmonic-seqs harmony)]
+  (let [harmonic-seqs (get-gusano-hamonic-seq harmony)]
     (->> harmonic-seqs
          (wrap-at harmonic-seq-index))))
 
@@ -1102,7 +1102,7 @@
            len (count harmonic-seq)]
        (if name*
          (format "#%s %s - %s"
-                 (if-let [harmonic-seq (-> gusano-harmonic-seqs harmony)]
+                 (if-let [harmonic-seq (get-gusano-hamonic-seq harmony)]
                    (mod harmonic-seq-index (count harmonic-seq))
                    "?")
                  (if harmonic-seq-item-index (str (inc harmonic-seq-item-index) "/" len) "")
@@ -1120,7 +1120,7 @@
          :or {harmony-index 0
               harmonic-seq-index 0}} (:gusano @live-state)
         i (inc harmony-index)
-        next-harmony (wrap-at i gusano-harmonies)
+        next-harmony (wrap-at i (bardo.ræ/get-subval ::bardo.gh/gusano-harmonies))
         next-harmonic-seq  (get-gusano-harmonic-seq* {:harmony next-harmony
                                                       :harmonic-seq-index harmonic-seq-index})]
     (swap! live-state update :gusano merge {:harmony-index i
@@ -1133,7 +1133,7 @@
   []
   (let [{:keys [harmony harmonic-seq-index]
          :or {harmonic-seq-index 0}} (:gusano @live-state)
-        harmonic-seqs (get gusano-harmonic-seqs harmony)
+        harmonic-seqs (get-gusano-hamonic-seq harmony)
         i (-> harmonic-seq-index
               inc
               (mod (count harmonic-seqs)))

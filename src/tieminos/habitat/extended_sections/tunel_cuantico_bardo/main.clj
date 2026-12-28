@@ -19,10 +19,11 @@
   ;; init OSC communication
   (bardo.osc/init!
     ;; NOTE if a client is missing there will be a "Host is Down" error.
-   [["127.0.0.1" 16181]    ;; local
-    ["192.168.0.102" 16180] ;; diego
-    ["192.168.0.103" 16180] ;; milo
+   [["127.0.0.1" 16181]      ;; local
+    #_["192.168.0.102" 16180] ;; diego
+    #_["192.168.0.103" 16180]   ;; milo
     ])
+
   (reset-default-state! {:cloud-harmonies [:fib
                                            :meta-slendro-5
                                            :meta-slendro-12
@@ -88,7 +89,7 @@
     (doseq [size sizes]
       (bardo.ræ/dispatch {::bardo.harmony/add-harmony (config :cloud size)})
 
-      (bardo.ræ/dispatch {::bardo.harmony/add-harmony (config :gusano size)})));; => nil
+      (bardo.ræ/dispatch {::bardo.harmony/add-harmony (config :gusano size)}))) ;; => nil
   )
 
 (defn reset-default-state!
