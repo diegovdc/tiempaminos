@@ -3,8 +3,7 @@
    [clojure.test :refer [deftest is testing]]
    [erv.mos.core :as mos]
    [lumatone.colorizer :refer [color-fn colorize-ltn degs-rings-with-gradient
-                               mos-degs-rings-with-gradient
-                               mos-degs-rings-with-gradient
+                                 mos-degs-rings-with-gradient
                                mos-degs-rings-with-gradient-old
                                note-in-degs-seq?]]
    [thi.ng.color.gradients :as grad]))

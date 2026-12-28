@@ -2,10 +2,9 @@
   (:require [tieminos.midi.core :refer [note-on]]
             [erv.cps.core :as cps]
             [erv.scale.core :as scale]
-            [overtone.core :as o :refer :all :exclude [on-event scale]]
+            [overtone.core :as o :refer [defsynth distort free-verb out pan2 play-buf]]
             [time-time.dynacan.players.gen-poly :as gp :refer [on-event ref-rain]]
-            [time-time.standard :refer [wrap-at]]
-            [clojure.string :as str]))
+            [time-time.standard :refer [wrap-at]]))
 
 (def scale
   (->> (cps/make 2 [1 3 5 7] :period 4)

@@ -3,7 +3,6 @@
    [clojure.core.async :as async]
    [clojure.edn :as edn]
    [clojure.math.combinatorics :as combo]
-   [clojure.string :as str]
    [erv.constant-structures.brute-force :as cs.brute-force]
    [erv.lattice.v2]
    [erv.utils.conversions :refer [ratio->cents]]

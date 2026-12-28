@@ -10,8 +10,7 @@
    [tieminos.sc-utils.synths.v1 :refer [lfo]]
    [tieminos.synths :refer [low short-plate2]]
    [tieminos.utils :refer [rrange]]
-   [time-time.dynacan.players.gen-poly :refer [on-event ref-rain]]
-   [time-time.dynacan.players.gen-poly :as gp]))
+   [time-time.dynacan.players.gen-poly :as gp :refer [on-event ref-rain]]))
 
 (comment
   add-synth

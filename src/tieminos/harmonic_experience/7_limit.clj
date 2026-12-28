@@ -1,6 +1,5 @@
 (ns tieminos.harmonic-experience.7-limit
   (:require
-   [clojure.math :refer [pow]]
    [erv.utils.core :refer [period-reduce]]))
 
 (->> (range -4 4)

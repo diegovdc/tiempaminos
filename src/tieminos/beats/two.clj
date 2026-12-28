@@ -3,7 +3,7 @@
   (:require
    [erv.cps.core :as cps]
    [erv.scale.core :as scale]
-   [overtone.core :as o :refer :all :exclude [on-event]]
+   [overtone.core :as o :refer [defsynth pan2]]
    [tieminos.osc.core :refer [midi-event]]
    [tieminos.synths :as synth]
    [tieminos.utils :as utils :refer [gen-chord linexp periods]]

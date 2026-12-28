@@ -2,9 +2,7 @@
   "Midi velocity, amplitude and decibel mappings for a US qwerty keyboard."
   (:require
    [clojure.edn :as edn]
-   [clojure.math :refer [round]]
-   [clojure.math :as math]
-   [clojure.string :as str]
+   [clojure.math :as math :refer [round]]
    [instaparse.core :as insta]
    [overtone.core :as o]))
 

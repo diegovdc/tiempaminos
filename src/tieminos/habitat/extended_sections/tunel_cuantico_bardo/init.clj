@@ -7,14 +7,15 @@
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.rec :as bardo.rec]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.synth-management :as bardo.synth-management]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.synths.processors :as bardo.signal-processor]
-   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.touch-osc :as bardo.touch-osc]
+   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.touch-osc
+    :as bardo.touch-osc
+    :as-alias bardo.tosc]
    [tieminos.habitat.init :as habitat]
    [tieminos.habitat.main :as main]
    [tieminos.habitat.main-sequencer :as hseq]
    [tieminos.habitat.recording :as rec]
    [tieminos.habitat.routing :as habitat.route]
    [tieminos.sc-utils.server-status :refer [start-server-status-query-loop!]]
-   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.touch-osc :as-alias bardo.tosc]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.live-state :as-alias bardo.live-state]))
 
 (defn habitat! []

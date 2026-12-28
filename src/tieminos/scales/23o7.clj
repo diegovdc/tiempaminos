@@ -138,6 +138,7 @@
      :durs [1/3 1/3 1/2]
      :on-event (gp/on-event
                 (when (#{0 3 4 7} (mod i 5))
+                  nil
                   #_(malgo-note {:sink sink2
                                  :dur 1/4
                                  :vel (+ 40 (at-i [20 10 30 20 50]))

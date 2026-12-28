@@ -7,8 +7,7 @@
    [overtone.core :as o]
    [tieminos.harmonic-experience.drones.sounds :refer [drone harmonic]]
    [tieminos.harmonic-experience.lattice :as hexp.lattice]
-   [tieminos.harmonic-experience.trainer :refer [trainer]]
-   [tieminos.harmonic-experience.trainer :as hexp.trainer]
+   [tieminos.harmonic-experience.trainer :as hexp.trainer :refer [trainer]]
    [tieminos.midi.core]
    [time-time.dynacan.players.gen-poly :as gp]))
 

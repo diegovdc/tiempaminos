@@ -10,14 +10,13 @@
    [tieminos.habitat.init :refer [habitat-initialized? init!]]
    [tieminos.habitat.main :as main]
    [tieminos.habitat.main-sequencer :as hseq]
-   [tieminos.habitat.osc :refer [args->map]]
-   [tieminos.habitat.osc :as habitat-osc]
+   [tieminos.habitat.osc :as habitat-osc :refer [args->map]]
    [tieminos.habitat.panners :refer [panner panner-rate stop-panner!]]
    [tieminos.habitat.recording :as rec :refer [silence?]]
-   [tieminos.habitat.routing :refer [get-input-bus inputs main-returns
-                                     mixed-main-out percussion-processes-main-out
-                                     preouts]]
-   [tieminos.habitat.routing :as routing]
+   [tieminos.habitat.routing :as routing :refer [get-input-bus inputs main-returns
+                                                mixed-main-out
+                                                percussion-processes-main-out
+                                                preouts]]
    [tieminos.habitat.scratch.sample-rec2 :refer [amanecer*guitar-clouds-2
                                                  start-rec-loop3!]]
    [tieminos.math.utils :refer [hyperbolic-decay]]
@@ -577,7 +576,6 @@
     ;; to the `init!` function's config
 
     ;; prevent doubling of synths
-    (declare mic-1-ampt mic-2-ampt mic-3-ampt guitar-ampt ps-ringz-4ins*)
     (try (o/kill ps-ringz-4ins*) (amp-trig/dereg-handler mic-1-ampt) (amp-trig/dereg-handler mic-2-ampt) (amp-trig/dereg-handler mic-3-ampt) (amp-trig/dereg-handler guitar-ampt) (catch Exception _ nil))
 
     (def ps-ringz-4ins-bus (o/audio-bus 1 "ps-ringz-4ins-bus"))
@@ -614,7 +612,6 @@
     ;; to the `init!` function's config
 
     ;; prevent doubling of synths
-    (declare mic-1-ampt mic-2-ampt mic-3-ampt guitar-ampt ps-ringz-4ins*)
     (try (o/kill ps-ringz-4ins*) (amp-trig/dereg-handler mic-1-ampt) (amp-trig/dereg-handler mic-2-ampt) (amp-trig/dereg-handler mic-3-ampt) (amp-trig/dereg-handler guitar-ampt) (catch Exception _ nil))
 
     (def ps-ringz-4ins-bus (o/audio-bus 1 "ps-ringz-4ins-bus"))

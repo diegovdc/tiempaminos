@@ -96,6 +96,7 @@
    :durs [1]
    :on-event (rain.v2/on-event
               (when (> (rand) 1)
+                nil
                 #_(panny
                    {:freq (* 200 (rainseq (** [#_2/3 1 {2 4 4 1 1/4 1} 1/2 #_{3/2 5 3 2}]
                                               (lin (lin 1 3/2 {7/6 11 #_#_11/7 2})
@@ -117,5 +118,4 @@
                                     (ret 22 16 15 7 6 1)
                                     (apply ret (range 10 15))
                                     (apply ret (reverse (range 10 15)))))})))))
-
 

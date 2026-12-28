@@ -1,7 +1,6 @@
 (ns tieminos.scratch.scratch
   #_{:clj-kondo/ignore [:unused-referred-var]}
   (:require
-   [clojure.core.async :as a]
    [clojure.string :as str]
    [clojure.edn :as edn]
    [clojure.math :as math]

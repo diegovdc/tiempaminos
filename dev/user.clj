@@ -1,7 +1,6 @@
 (ns user
   (:require
    [clojure.java.shell :refer [sh]]
-   [clojure.pprint :refer [pprint]]
    [clojure.string :as str]
    [clojure.tools.namespace.repl :as repl :refer [refresh set-refresh-dirs]]
    [erv.scale.scl :as scl]

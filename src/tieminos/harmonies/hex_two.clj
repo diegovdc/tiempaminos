@@ -1,6 +1,5 @@
 (ns tieminos.harmonies.hex-two
-  (:require [clojure.string :as str]
-            [tieminos.midi.core :refer [note-on]]
+  (:require [tieminos.midi.core :refer [note-on]]
             [erv.cps.core :as cps]
             [erv.scale.core :as scale]
             [erv.utils.conversions :as conv]
