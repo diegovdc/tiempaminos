@@ -222,21 +222,21 @@
 
 (defn make-shift-maps
   [archi-factors]
-  (->> (map
-        (fn [xs ys] (->> (interleave xs ys)
+  (->> (combo/permutations archi-factors)
+       (map #(into {} (map vector archi-factors %)))))
 
-                         (apply hash-map)))
-        (repeat archi-factors)
-        (combo/permutations archi-factors))
-       (reduce (fn [{:keys [perms variations] :as  acc} m]
-                 (let [im (set/map-invert m)]
-                   (if (variations im)
-                     acc
-                     {:perms (conj perms m)
-                      :variations (conj variations m im)})))
-               {:perms []
-                :variations #{}})
-       :perms))
+(comment
+  (count (make-shift-maps [1 3 5]))
+  (->> 17
+       range
+       (map
+        #(->> (cps-seq
+               (cps/make 2 [1 3 5])
+               (shift % "ab ac"))
+              (readable)
+              (str/join " ")))
+       set
+       count))
 
 (def make-scale-transp-maps
   (memoize (fn [cps]
@@ -310,6 +310,14 @@
                                                  {:period (:period x 0)})
 
                                 x)))))
+(do
+  (defn degrees
+    [{:keys [sequence cps] :as _cps-seq}]
+    (->> sequence
+         (walk/postwalk (fn [x] (if (:note x)
+                                  (-> x :note :degree)
+                                  x))))))
+#_(->> (cps-seq (cps/make 2 [1 3 5 7]) "ab ac cb") (degrees))
 
 (do
   (defn- preprocess-pattern
@@ -348,6 +356,7 @@
 (parse "[bc > . cd]")
 
 (comment
+
   ;; test
   (->> (cps-seq (cps/make 2 [1 3 5 7])
                 (shift 1 "ab [bc > . cd]"))

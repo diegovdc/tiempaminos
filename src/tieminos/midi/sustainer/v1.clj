@@ -70,6 +70,7 @@
 
 (defn stop
   "Stops all notes of a given id"
+  ([] (doseq [k (keys @state)] (stop k)))
   ([id]
    (let [prev-state (get-state id)
          next-state {}

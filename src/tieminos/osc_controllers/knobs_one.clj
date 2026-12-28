@@ -134,102 +134,102 @@
 ;;;;;;;;;;;;;;;;;;
 (declare get-label get-color)
 (reg-event-fx ::init
-              (fn [{:keys [db]} {:keys [ctls] :as config}]
-                (let [label-messages (mapv (fn [index {:keys [label action]}]
-                                             [::send-msg [(str "/label" index) (get-label label action)]])
-                                           (range)
-                                           ctls)
-                      color-messages (mapv (fn [index {:keys [color]}]
-                                             [::send-msg [(str "/knob" index "/color") (get-color color)]])
-                                           (range)
-                                           ctls)
-                      visibility-messages (mapv (fn [index]
-                                                  (let [ctl (-> ctls (nth index nil))
-                                                        visible? (if ctl
-                                                                   (:visible? ctl true)
-                                                                   false)]
-                                                    [::send-msg [(str "/group" index "-visible") (osc-bool visible?)]]))
-                                                (range 12))
-                      indexed-ctls (mapv (fn [i ctl] (assoc ctl :index i))
-                                         (range)
-                                         ctls)
-                      config* (assoc config :ctls indexed-ctls)]
-                  {:db (assoc db :config config*)
-                   :fx (concat [[::init config]]
-                               label-messages
-                               color-messages
-                               visibility-messages)})))
+  (fn [{:keys [db]} {:keys [ctls] :as config}]
+    (let [label-messages (mapv (fn [index {:keys [label action]}]
+                                 [::send-msg [(str "/label" index) (get-label label action)]])
+                               (range)
+                               ctls)
+          color-messages (mapv (fn [index {:keys [color]}]
+                                 [::send-msg [(str "/knob" index "/color") (get-color color)]])
+                               (range)
+                               ctls)
+          visibility-messages (mapv (fn [index]
+                                      (let [ctl (-> ctls (nth index nil))
+                                            visible? (if ctl
+                                                       (:visible? ctl true)
+                                                       false)]
+                                        [::send-msg [(str "/group" index "-visible") (osc-bool visible?)]]))
+                                    (range 12))
+          indexed-ctls (mapv (fn [i ctl] (assoc ctl :index i))
+                             (range)
+                             ctls)
+          config* (assoc config :ctls indexed-ctls)]
+      {:db (assoc db :config config*)
+       :fx (concat [[::init config]]
+                   label-messages
+                   color-messages
+                   visibility-messages)})))
 (reg-fx ::init
-        (fn [{:keys [db]} {:keys [port clients reinit?]
-                           :or {port 7777
-                                clients [["127.0.0.1" 7778]
-                                         ["192.168.0.101" 7777]]}
-                           :as _config}]
-          (when (or (not (:inited? db))
-                    (not= clients (-> db :config :clients))
-                    (not= port (-> db :config :port))
-                    reinit?)
-            (timbre/info "Initializing...")
-            (reaper/init)
-            (osc.server/init {:port port})
-            (osc.clients/make-reaper-osc-client)
-            (osc.clients/make-receiver-clients clients)
-            (osc.clients/make-internal-osc-client port)
-            (osc.server/responder #'osc-responder)
-            (dispatch {::confirm-init true}))))
+  (fn [{:keys [db]} {:keys [port clients reinit?]
+                     :or {port 7777
+                          clients [["127.0.0.1" 7778]
+                                   ["192.168.0.101" 7777]]}
+                     :as _config}]
+    (when (or (not (:inited? db))
+              (not= clients (-> db :config :clients))
+              (not= port (-> db :config :port))
+              reinit?)
+      (timbre/info "Initializing...")
+      (reaper/init)
+      (osc.server/init {:port port})
+      (osc.clients/make-reaper-osc-client)
+      (osc.clients/make-receiver-clients clients)
+      (osc.clients/make-internal-osc-client port)
+      (osc.server/responder #'osc-responder)
+      (dispatch {::confirm-init true}))))
 
 (reg-event-db ::confirm-init (fn [db _] (assoc db :inited? true)))
 
 (reg-fx ::send-msg
-        (fn [_ [path & data]]
-          (apply osc.clients/send-osc-msg path data)))
+  (fn [_ [path & data]]
+    (apply osc.clients/send-osc-msg path data)))
 
 (declare get-midi-sink interpolate-midi-cc interpolate-track-vol interpolate-sc-synth)
 
 (reg-event-fx ::on-knob-change
-              (fn [{:keys [db]} {:keys [index value]}]
+  (fn [{:keys [db]} {:keys [index value]}]
 
-                (let [midi-sink (get-midi-sink db)
-                      index*  (edn/read-string index)
-                      {:as _ctl-data :keys [action]} (-> db :config :ctls (nth index*))
-                      action-type (-> action :type)
-                      db* (assoc-in db [:ctls-state index* :current-value] value)]
-                  (case action-type
-                    :track-vol (let [{:keys [dur-ms track mapping-fn]
-                                      :or {dur-ms 5000}} action]
-                                 {:db db*
-                                  :fx {::interpolate-track-vol {:dur-ms dur-ms
-                                                                :track track
-                                                                :value value
-                                                                :mapping-fn mapping-fn}}})
-                    :midi-cc (let [{:keys [dur-ms cc chan default-val mapping-fn]
-                                    :or {dur-ms 5000}} action]
-                               {:db db*
-                                :fx {::interpolate-midi-cc {:dur-ms dur-ms
-                                                            :midi-sink midi-sink
-                                                            :cc cc
-                                                            :chan chan
-                                                            :default-val default-val
-                                                            :value value
-                                                            :mapping-fn mapping-fn}}})
-                    :sc-synth {:db db*
-                               :fx {::interpolate-sc-synth (assoc action :value value)}}))))
+    (let [midi-sink (get-midi-sink db)
+          index*  (edn/read-string index)
+          {:as _ctl-data :keys [action]} (-> db :config :ctls (nth index*))
+          action-type (-> action :type)
+          db* (assoc-in db [:ctls-state index* :current-value] value)]
+      (case action-type
+        :track-vol (let [{:keys [dur-ms track mapping-fn]
+                          :or {dur-ms 5000}} action]
+                     {:db db*
+                      :fx {::interpolate-track-vol {:dur-ms dur-ms
+                                                    :track track
+                                                    :value value
+                                                    :mapping-fn mapping-fn}}})
+        :midi-cc (let [{:keys [dur-ms cc chan default-val mapping-fn]
+                        :or {dur-ms 5000}} action]
+                   {:db db*
+                    :fx {::interpolate-midi-cc {:dur-ms dur-ms
+                                                :midi-sink midi-sink
+                                                :cc cc
+                                                :chan chan
+                                                :default-val default-val
+                                                :value value
+                                                :mapping-fn mapping-fn}}})
+        :sc-synth {:db db*
+                   :fx {::interpolate-sc-synth (assoc action :value value)}}))))
 
 (reg-fx ::interpolate-track-vol
-        (fn [_ interpolator-params]
-          (interpolate-track-vol interpolator-params)))
+  (fn [_ interpolator-params]
+    (interpolate-track-vol interpolator-params)))
 
 (reg-fx ::interpolate-midi-cc
-        (fn [_ interpolator-params]
-          (interpolate-midi-cc interpolator-params)))
+  (fn [_ interpolator-params]
+    (interpolate-midi-cc interpolator-params)))
 
 (reg-fx ::interpolate-sc-synth
-        (fn [_ interpolator-params]
-          (interpolate-sc-synth interpolator-params)))
+  (fn [_ interpolator-params]
+    (interpolate-sc-synth interpolator-params)))
 
 (reg-event-db ::set-sc-synth
-              (fn [db synth]
-                (assoc db :sc-synth synth)))
+  (fn [db synth]
+    (assoc db :sc-synth synth)))
 
 (reg-sub ::sc-synth (fn [{:keys [sc-synth]}] sc-synth))
 
@@ -275,7 +275,7 @@
                        :target-val value
                        :cb cb}))))
 
-(defn- knob->midi
+(defn knob->midi
   "Linear mapping from knob value to a midi value"
   [value]
   (int (linlin* 0 1 0 127 value)))
