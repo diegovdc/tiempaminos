@@ -1,6 +1,5 @@
 (ns tieminos.scratch.buses
   (:require
-   [clojure.walk :as walk]
    [overtone.core :as o]
    [tieminos.sc-utils.groups.v1 :as groups]))
 

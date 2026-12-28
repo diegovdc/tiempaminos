@@ -10,8 +10,7 @@
    [tieminos.habitat.init :refer [habitat-initialized? init!]]
    [tieminos.habitat.main :as main]
    [tieminos.habitat.main-sequencer :as hseq]
-   [tieminos.habitat.osc :refer [args->map]]
-   [tieminos.habitat.osc :as habitat-osc]
+   [tieminos.habitat.osc :as habitat-osc :refer [args->map]]
    [tieminos.habitat.panners :refer [panner panner-rate stop-panner!]]
    [tieminos.habitat.recording :as rec :refer [silence?]]
    [tieminos.habitat.routing :refer [get-input-bus inputs main-returns

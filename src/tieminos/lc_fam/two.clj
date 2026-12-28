@@ -4,8 +4,7 @@
             [erv.scale.core :as scale]
             [overtone.core :as o :refer :all :refer [defsynth free-verb distort pan2] :exclude [on-event scale]]
             [time-time.dynacan.players.gen-poly :as gp :refer [on-event ref-rain]]
-            [time-time.standard :refer [wrap-at]]
-            [clojure.string :as str]))
+            [time-time.standard :refer [wrap-at]]))
 (comment
   (def ps (o/load-samples "/home/diego/sc/taller-topologias-temporales-2019/Synths/drumKits/IAMM_Kits/**/*.wav"))
   (->> ps (map (juxt :id :name)) #_(filter #(-> % second (str/includes? "CONGA"))) println))

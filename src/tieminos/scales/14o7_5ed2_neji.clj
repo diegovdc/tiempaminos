@@ -4,8 +4,7 @@
    [overtone.midi :as midi]
    [tieminos.midi.plain-algo-note :refer [malgo-note]]
    [tieminos.osc.surge :as surge]
-   [time-time.dynacan.players.gen-poly :refer [on-event ref-rain]]
-   [time-time.dynacan.players.gen-poly :as gp]))
+   [time-time.dynacan.players.gen-poly :as gp :refer [on-event ref-rain]]))
 
 (def symmetric-5t-7&13
   {:meta {:scl/name "7&13-5ED2-NEJI"

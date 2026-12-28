@@ -1,6 +1,5 @@
 (ns tieminos.compositions.garden-earth.moments.two.live-state
   (:require
-   [taoensso.timbre :as timbre]
    [tieminos.compositions.garden-earth.moments.two.ajax :refer [post-live-state]]
    [tieminos.utils :refer [now throttle]]))
 

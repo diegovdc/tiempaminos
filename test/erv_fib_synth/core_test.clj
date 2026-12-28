@@ -1,7 +1,6 @@
 (ns erv-fib-synth.core-test
   (:require
-   [clojure.test :refer :all]
-   [tieminos.core :refer :all]))
+   [clojure.test :refer [deftest is testing]]))
 
 (deftest a-test
   (testing "Simple sum"

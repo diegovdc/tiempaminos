@@ -1,8 +1,7 @@
 (ns tieminos.wip-synths
   (:require
    [overtone.core :as o]
-   [tieminos.overtone-extensions :refer [defsynth]]
-   [tieminos.overtone-extensions :as oe]))
+   [tieminos.overtone-extensions :as oe :refer [defsynth]]))
 
 (defsynth dbass [freq 440 amp 1 a 0.05 r 0.5 pan-speed 0 out 0]
   (o/out out (-> [(o/sin-osc freq)

@@ -27,8 +27,8 @@
             set-selected-bank-synth set-synth-index switch-rec-durs
             switch-rec-pulse toggle-clouds toggle-gusano toogle-rec]]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.osc-helpers
+    :as bardo.osc-helpers
     :refer [update-clients]]
-   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.osc-helpers :as bardo.osc-helpers]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.osc-router :as osc-router :refer [osc-router]]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.presets
     :as bardo.presets]
@@ -732,4 +732,3 @@
                            :input k)))
                    (pprint/print-table (concat [:input] (range 1 9))))))]
     (bardo.osc-helpers/send-osc-msg "/Rec/buffer-data-label" val)))
-

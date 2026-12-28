@@ -185,6 +185,7 @@
    :tempo 77
    :on-event (rain2/on-event
               (when (xo "xoxoxoooxo" i)
+                nil
                 #_(mooglad (merge
                             (akwf (weighted {:dbass 0
                                              :birds 2}))

@@ -4,8 +4,7 @@
             [erv.scale.core :as scale]
             [overtone.core :as o :refer :all :exclude [on-event scale]]
             [time-time.dynacan.players.gen-poly :as gp :refer [on-event ref-rain]]
-            [time-time.standard :refer [wrap-at]]
-            [clojure.string :as str]))
+            [time-time.standard :refer [wrap-at]]))
 
 (def scale
   (->> (cps/make 2 [1 3 5 7] :period 4)

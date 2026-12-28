@@ -5,8 +5,7 @@
    [overtone.core :as o]
    [overtone.midi :as midi]
    [tieminos.midi.plain-algo-note :refer [algo-note malgo-note]]
-   [time-time.dynacan.players.gen-poly :refer [on-event ref-rain]]
-   [time-time.dynacan.players.gen-poly :as gp]
+   [time-time.dynacan.players.gen-poly :as gp :refer [on-event ref-rain]]
    [time-time.standard :refer [rrand]]))
 
 (def sample-base-dir "~/Music/samples/")

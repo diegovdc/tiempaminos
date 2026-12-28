@@ -1,6 +1,5 @@
 (ns tieminos.scales.17o7.original
   (:require
-   [clojure.set :as set]
    [erv.lattice.v2]
    [erv.utils.ratios :refer [ratios->scale]]
    [erv.utils.scale :refer [dedupe-scale]]

@@ -22,10 +22,7 @@
 ;; for the `import-vars` below
 (require '[tieminos.midi.core]
          '[tieminos.midi.mpe]
-         '[tieminos.midi.algo-note]
-         '[erv.utils.core]
-         '[time-time.dynacan.players.gen-poly]
-         '[tieminos.compositions.garden-earth.fingerings])
+         '[tieminos.midi.algo-note])
 
 (import-vars
  [tieminos.midi.core midi-in-event]

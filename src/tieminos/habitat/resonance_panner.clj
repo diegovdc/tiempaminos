@@ -1,6 +1,5 @@
 (ns tieminos.habitat.resonance-panner
   (:require
-   [clojure.math :refer [round]]
    [overtone.core :as o]
    [tieminos.overtone-extensions :as oe]
    [tieminos.habitat.groups :as groups]

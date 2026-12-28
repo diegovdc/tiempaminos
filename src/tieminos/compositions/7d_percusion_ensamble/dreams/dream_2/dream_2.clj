@@ -1,7 +1,6 @@
 (ns tieminos.compositions.7d-percusion-ensamble.dreams.dream-2.dream-2
   "NOTE for starting, based on `dream_1`"
   (:require
-   [clojure.data.generators :refer [weighted]]
    [overtone.core :as o]
    [overtone.midi :as midi]
    [tieminos.compositions.7d-percusion-ensamble.base

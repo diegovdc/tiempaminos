@@ -1,6 +1,5 @@
 (ns tieminos.tierra-mar.v1.harmonies.explorations
   (:require
-   [clojure.set :as set]
    [erv.cps.core :refer [+all-subcps]]
    [erv.scale.core :refer [+names]]
    [erv.scale.scl :as scl]

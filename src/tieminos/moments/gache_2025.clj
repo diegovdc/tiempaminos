@@ -1,13 +1,11 @@
 (ns tieminos.moments.gache-2025
   (:require
-   [clojure.math :refer [sin]]
    [overtone.midi :as midi]
    [tieminos.midi.plain-algo-note :refer [algo-note]]
    [tieminos.osc.surge :as surge]
    [tieminos.seq-utils.core :refer [** ++ lin mirror rainseq ret]]
    [tieminos.seq-utils.utils :refer [repcat]]
-   [time-time.dynacan.players.refrain.v2 :refer [on-event ref-rain]]
-   [time-time.dynacan.players.refrain.v2 :as rain2]))
+   [time-time.dynacan.players.refrain.v2 :as rain2 :refer [on-event ref-rain]]))
 
 (comment
   ;; a very nice moment using `gache-2025_2.rpp`
