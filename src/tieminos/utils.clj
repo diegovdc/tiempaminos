@@ -2,6 +2,7 @@
   (:require
    [clojure.core.async :as a]
    [clojure.edn :as edn]
+   [clojure.math.combinatorics :as combo]
    [erv.cps.core :as cps]
    [erv.scale.core :as scale]
    [erv.utils.conversions :as conv]
@@ -417,3 +418,56 @@
 (defn ensure-seq
   [x]
   (if (sequential? x) x [x]))
+
+(defn euclidean-indices
+  "Returns the indices (0‑based) for placing `k` items evenly into `n` slots."
+  [n k]
+  (map #(quot (* % n) k) (range k)))
+
+(defn distribute-ordered
+  "Recursively places classes in the given order (most frequent first).
+   `positions` is a list of available slot indices.
+   Returns a map {position -> class}."
+  [ordered-classes counts positions]
+  (let [n (count positions)]
+    (if (== 1 (count ordered-classes))
+      ;; Only one class left – fill all remaining positions.
+      (let [class (first ordered-classes)]
+        (into {} (map #(vector % class) positions)))
+      ;; Place the most frequent class from the order.
+      (let [class     (first ordered-classes)
+            k         (get counts class)
+            indices   (euclidean-indices n k)
+            assigned  (map #(nth positions %) indices)   ; positions for this class
+            remaining (remove (set assigned) positions)] ; leftovers for next recursion
+        (merge
+         (into {} (map #(vector % class) assigned))
+         (distribute-ordered (rest ordered-classes) counts remaining))))))
+
+(defn all-distributions
+  "Returns a vector of all distinct evenly distributed sequences
+   for the given counts map. Ties in frequency are permuted."
+  [counts]
+  (let [total (apply + (vals counts))
+        ;; Group classes by count, sort groups descending by count.
+        groups (->> counts
+                    (group-by val)
+                    (sort-by key >)
+                    (map (fn [[cnt cls]] (map key cls))))   ; e.g. ((:s :M) (:L))
+        ;; Generate all permutations for each group.
+        perm-groups (map #(vec (combo/permutations %)) groups)
+        ;; Cartesian product to get all possible full orders.
+        all-orders  (map flatten (apply combo/cartesian-product perm-groups))]
+    ;; For each order, compute distribution and deduplicate.
+    (->> all-orders
+         (map (fn [order]
+                (let [pos->class (distribute-ordered order counts (vec (range total)))]
+                  (mapv pos->class (range total)))))
+         distinct
+         vec)))
+(comment
+
+  (all-distributions {:L 2, :M 3, :s 3})
+  [:s :M :s :M :L :s :M :L]
+  and not
+  [:s :M :s :L :s :M :L :M])
