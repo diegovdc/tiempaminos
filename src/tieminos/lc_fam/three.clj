@@ -2,7 +2,9 @@
   (:require [tieminos.midi.core :refer [note-on]]
             [erv.cps.core :as cps]
             [erv.scale.core :as scale]
-            [overtone.core :as o :refer :all :exclude [on-event]]
+            [overtone.core :as o :refer [defsynth demo env-gen env-perc envelope
+                                         lf-noise1 lf-tri lpf mix pan2 play-buf
+                                         pulse range-lin sin-osc]]
             [time-time.dynacan.players.gen-poly :as gp :refer [on-event ref-rain]]
             [time-time.standard :refer [wrap-at]]))
 (comment

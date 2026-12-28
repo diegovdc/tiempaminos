@@ -2,7 +2,8 @@
   (:require
    [erv.cps.core :as cps]
    [erv.scale.core :as scale]
-   [overtone.core :as o :refer :all]
+   [overtone.core :as o :refer [FREE bpf defsynth distort env-gen env-perc free-verb
+                                in load-sample pan2 play-buf recording-stop stop]]
    [time-time.dynacan.players.gen-poly :as gp :refer [ref-rain]]
    [time-time.standard :refer [rrand]]))
 (comment
