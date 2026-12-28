@@ -4,12 +4,12 @@
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.config :refer [AVG-CPU-LIMIT
                                                                            AVG-CPU-WARN]]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.osc-helpers :refer [osc-bool
-                                                                                send-osc-msg]]
+                                                                                send-osc-msg
+                                                                                update-label]]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.re-affect :as bardo.ræ :refer [reg-event-fx
                                                                                            reg-fx
                                                                                            reg-sub]]
-   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.synths.processors :as bardo.signal-processor]
-   [taoensso.timbre :as timbre]))
+   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.synths.processors :as bardo.signal-processor]))
 
 ;;;;;;;;;;;;;;;;;;
 ;; * General
@@ -30,6 +30,14 @@
 (reg-fx ::send-msg
   (fn [_ [path & msg]]
     (apply send-osc-msg path msg)))
+
+(reg-event-fx ::update-player-label
+  (fn [_ {:keys [_player _label-key _value] :as data}]
+    {:fx {::update-player-label data}}))
+
+(reg-fx ::update-player-label
+  (fn [_ {:keys [player label-key value]}]
+    (update-label player label-key value)))
 
 ;;;;;;;;;;;;;;;;;;
 ;; * Guitar FX

@@ -42,7 +42,8 @@
     :refer
     [cb-interpolate stop-all-interpolators! str->int]]
    [tieminos.habitat.extended-sections.tunel-cuantico-bardo.touch-osc :as-alias bardo.tosc]
-   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.rec :as-alias bardo.rec]))
+   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.rec :as-alias bardo.rec]
+   [tieminos.habitat.extended-sections.tunel-cuantico-bardo.harmony :as-alias bardo.harmony]))
 
 (comment
   (require '[tieminos.network-utils :refer [get-local-host]])
@@ -428,6 +429,8 @@
                                      {:player player-k :value (first args)})
                                     (save-touchosc-synth-param player-k path args))
    "/:player/harmony-radio" (set-harmony player-k (first args))
+   "/:player/harmony-inc-btn" (when (press? args) (bardo.ræ/dispatch {::bardo.harmony/change-cloud-harmony {:inc? true :player player-k}}))
+   "/:player/harmony-dec-btn" (when (press? args) (bardo.ræ/dispatch {::bardo.harmony/change-cloud-harmony {:inc? false :player player-k}}))
    "/:player/independent-sequencer-btn" (do (set-independent-refrain player-k (press? args))
                                             (save-touchosc-synth-param player-k path args))
    "/Diego/input-amp-boost" (guitar-input-amp-boost (first args)) ;; FIXME: review

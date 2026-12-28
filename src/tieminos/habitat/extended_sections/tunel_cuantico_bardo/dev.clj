@@ -37,7 +37,7 @@
   (->> @bardo.live-state/live-state :processors :guitar :preset-configs)
   (->> @bardo.live-state/live-state :processors :guitar :preset-configs keys (map :name))
   (-> @bardo.live-state/live-state :rec)
-  (bardo.live-state/get-player-data :milo 0)
+  (bardo.live-state/get-player-data :milo :refrains)
   (bardo.live-state/get-player-data :diego 0 :harmonic-active-voices)
   (-> (bardo.live-state/get-player-data :diego)
       :refrains)

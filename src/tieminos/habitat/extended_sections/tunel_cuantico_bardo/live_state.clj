@@ -34,7 +34,11 @@
           (merge {:lorentz (lorentz/init-system :x (+ 0.3 (rand 0.01))
                                                 :y (+ 0.02 (rand 0.01))
                                                 :z (+ 0.012 (rand 0.01)))
-                  :system/recording? false}
+                  :system/recording? false
+                  :cloud-harmony-index 0
+                  :cloud-harmonies [:fib :meta-slendro-5 :meta-slendro-12 :meta-pelog-5 :meta-pelog-7 :meta-pelog-11]
+                  :gusano-harmony-index 0
+                  :gusano-harmonies [:fib :meta-slendro-22 :meta-pelog-20]}
                  data)))
 
 (comment
@@ -1315,7 +1319,7 @@
 ;;;;;;;;;;;;;;;;;;;;;;
 
 (defn init-state!
-  []
+  [initial-state-config]
   (init!
    (let [init-player (fn [player]
                        {player (apply merge
@@ -1326,10 +1330,12 @@
                                                      name
                                                      str/capitalize))})
                                            (range 8)))})]
-     {:gusano gusano-defaults
-       ;; TODO: is this key seems unnecessary? At least it is misnamed.
-      :algo-2.2.9-clouds (merge
-                          (init-player :milo)
-                          (init-player :diego))})))
+     (merge
+      {:gusano gusano-defaults
+        ;; TODO: is this key seems unnecessary? At least it is misnamed.
+       :algo-2.2.9-clouds (merge
+                           (init-player :milo)
+                           (init-player :diego))}
+      initial-state-config))))
 
 

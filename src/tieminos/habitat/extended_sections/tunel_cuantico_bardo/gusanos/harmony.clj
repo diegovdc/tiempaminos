@@ -58,7 +58,10 @@
 (def gusano-harmonic-seqs
   {:fib (make-rates :fib)
    :meta-slendro-22 (make-rates :meta-slendro-22)
-   :meta-pelog-20 (make-rates :meta-pelog-20)})
+   :meta-pelog-20 (make-rates :meta-pelog-20)
+   :meru21-22 (make-rates :meru21-22)
+   :meru21-37 (make-rates :meru21-37)
+   :meru21-52 (make-rates :meru21-52)})
 
 (def gusano-harmonies (keys gusano-harmonic-seqs))
 

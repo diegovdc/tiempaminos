@@ -1,6 +1,7 @@
-(ns tieminos.habitat.extended-sections.harmonies.chords
+(ns  tieminos.habitat.extended-sections.harmonies.chords
   (:require
    [erv.meru.core :as meru]
+   [erv.meru.recurrent-series :as meru.rs]
    [erv.scale.core :as scale]
    [erv.utils.ratios :refer [ratios->scale]]
    [taoensso.timbre :as timbre]))
@@ -124,17 +125,35 @@
 (defn transpose-chord [chord transpositions]
   (map (fn [t] (map (fn [deg] (+ t deg)) chord)) transpositions))
 
+(def harmonies (atom
+                {:meta-slendro-5 meta-slendro-5
+                 :meta-slendro-12 meta-slendro1
+                 :meta-slendro-22 meta-slendro-22
+                 :fib fib-21
+                 :meta-pelog-5 meta-pelog
+                 :meta-pelog-7 meta-pelog-7
+                 :meta-pelog-11 meta-pelog-11
+                 :meta-pelog-20 meta-pelog-20}))
+
+(defn add-harmony [k harmony]
+  (swap! harmonies assoc k harmony))
+
+(defn add-meru-harmony!
+  [{:keys [id seed params drop-n take-n]}]
+  (let [harmony (->> (meru.rs/gen-recurrent-series {:seed seed
+                                                    :params params})
+                     (drop drop-n)
+                     (take take-n)
+                     (ratios->scale)
+                     (map #(update % :bounded-ratio float))
+                     (map #(update % :ratio float)))]
+    (add-harmony id harmony)))
+
 (defn get-harmony
   [harmony-k]
-  (case harmony-k
-    :meta-slendro-5 meta-slendro-5
-    :meta-slendro-12 meta-slendro1
-    :meta-slendro-22 meta-slendro-22
-    :fib fib-21
-    :meta-pelog-5 meta-pelog
-    :meta-pelog-7 meta-pelog-7
-    :meta-pelog-11 meta-pelog-11
-    :meta-pelog-20 meta-pelog-20
+  (if-let [harmony (get @harmonies harmony-k)]
+    harmony
     (do (timbre/warn "Resorting to default harmony. Something may be wrong... Got: "
                      {:harmony-k harmony-k})
         meta-slendro1)))
+
