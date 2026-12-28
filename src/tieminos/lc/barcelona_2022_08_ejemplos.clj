@@ -2,7 +2,7 @@
   (:require
    [erv.cps.core :as cps]
    [erv.edo.core :as edo]
-   [erv.mos.mos :as mos]
+   [erv.mos.core :as mos]
    [erv.scale.core :as scale]
    [tieminos.synths :as syn]
    [tieminos.utils :refer [xrepeat wrap-at]]

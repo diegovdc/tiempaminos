@@ -87,7 +87,7 @@
 
 (comment
 
-  (require '[erv.mos.v3.core :as mos]
+  (require '[erv.mos.ratios :as mos]
            '[tieminos.pitch-wheel.v1.pitch-wheel :as pitch-wheel.v1])
 
   (->> {:seed [1 1 1]
@@ -156,4 +156,3 @@
     (do (timbre/warn "Resorting to default harmony. Something may be wrong... Got: "
                      {:harmony-k harmony-k})
         meta-slendro1)))
-

@@ -1,7 +1,7 @@
 (ns lumatone.colorizer-test
   (:require
    [clojure.test :refer [deftest is testing]]
-   [erv.mos.mos :as mos]
+   [erv.mos.core :as mos]
    [lumatone.colorizer :refer [color-fn colorize-ltn degs-rings-with-gradient
                                mos-degs-rings-with-gradient
                                mos-degs-rings-with-gradient

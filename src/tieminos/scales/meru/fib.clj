@@ -1,7 +1,7 @@
 (ns tieminos.scales.meru.fib
   (:require
    [erv.meru.core :as meru]
-   [erv.mos.v3.core :as mos]
+   [erv.mos.ratios :as mos]
    [erv.utils.conversions :as conv]
    [erv.utils.ratios :refer [ratios->scale]]
    [erv.utils.scale :refer [get-degrees]]

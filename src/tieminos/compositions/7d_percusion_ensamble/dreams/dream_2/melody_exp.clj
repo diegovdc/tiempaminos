@@ -1,7 +1,7 @@
 (ns tieminos.compositions.7d-percusion-ensamble.dreams.dream-2.melody-exp
   (:require
    [clojure.set :as set]
-   [erv.cps.utils :refer [+degree]]
+   [erv.utils.scale :refer [+degree]]
    [overtone.core :as o]
    [tieminos.compositions.7d-percusion-ensamble.base
     :as *7d-base

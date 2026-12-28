@@ -54,11 +54,7 @@
 (comment
   (gp/stop)
 
-  (let [scale* (->> [1 3 5 7]
-                    (cps/->cps 3)       ;; 2 y 3 funcionan muy bien
-                    cps/set->maps
-                    (cps/bound-ratio 2)
-                    (cps/maps->data :bounded-ratio)
+  (let [scale* (->> (cps/make 3 [1 3 5 7] :period 2)       ;; 2 y 3 funcionan muy bien
                     :scale)
         harmonies (map (partial degs->freq scale*)
                        [[0 4 5 9 11]

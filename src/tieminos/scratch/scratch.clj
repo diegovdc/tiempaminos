@@ -33,10 +33,10 @@
   (+ (conv/ratio->cents (rationalize 1.17950902460))
      (conv/ratio->cents (rationalize 1.69562076956)))
 
-  (def m1 (mos.v3/gen->mos-ratios
+  (def m1 (mos.ratios/gen->mos-ratios
            (rationalize 1.17950902460)
            2))
-  (def m2 (mos.v3/gen->mos-ratios
+  (def m2 (mos.ratios/gen->mos-ratios
            (rationalize 1.69562076956)
            2))
   (-> m1 (nth 7) :meta  (select-keys [:mos/s.cents :mos/L.cents]))
@@ -321,7 +321,7 @@
       (println g)
       (println (zig-zag/mos-sizes g))))
   (zig-zag/mos-sizes 12071/5000)
-  (def gen->mos-ratios (memoize mos.v3/gen->mos-ratios))
+  (def gen->mos-ratios (memoize mos.ratios/gen->mos-ratios))
   (->> data*
        #_(drop 70)
        (take 100)

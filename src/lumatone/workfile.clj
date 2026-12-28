@@ -1,6 +1,6 @@
 (ns lumatone.workfile
   (:require
-   [erv.mos.mos :as mos]
+   [erv.mos.core :as mos]
    [lumatone.colorizer
     :refer [color-fn colorize-ltn degs-rings-with-gradient
             mos-degs-rings-with-gradient]]
